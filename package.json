@@ -1,0 +1,185 @@
+{
+    "name": "code-rewind",
+    "displayName": "Code Rewind",
+    "description": "Fearless experimentation. Instant recovery. Create lightweight restore points without stashing or committing.",
+    "version": "0.1.0",
+    "publisher": "aakash-bist",
+    "license": "MIT",
+    "icon": "resources/icon.png",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other",
+        "SCM Providers"
+    ],
+    "keywords": [
+        "git",
+        "checkpoint",
+        "restore",
+        "safety",
+        "llm",
+        "ai",
+        "experiment"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/aakash-bist/code-rewind.git"
+    },
+    "homepage": "https://github.com/aakash-bist/code-rewind#readme",
+    "bugs": {
+        "url": "https://github.com/aakash-bist/code-rewind/issues"
+    },
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "safetyCheckpoints.createCheckpoint",
+                "title": "Create Checkpoint",
+                "category": "Code Rewind",
+                "icon": "$(bookmark)"
+            },
+            {
+                "command": "safetyCheckpoints.restoreCheckpoint",
+                "title": "Restore Checkpoint",
+                "category": "Code Rewind",
+                "icon": "$(history)"
+            },
+            {
+                "command": "safetyCheckpoints.deleteCheckpoint",
+                "title": "Delete Checkpoint",
+                "category": "Code Rewind",
+                "icon": "$(trash)"
+            },
+            {
+                "command": "safetyCheckpoints.previewDiff",
+                "title": "Preview Diff",
+                "category": "Code Rewind",
+                "icon": "$(diff)"
+            },
+            {
+                "command": "codeRewind.showFileDiff",
+                "title": "Show File Diff",
+                "category": "Code Rewind",
+                "icon": "$(diff)"
+            },
+            {
+                "command": "codeRewind.discardFileChanges",
+                "title": "Discard Changes",
+                "category": "Code Rewind",
+                "icon": "$(discard)"
+            },
+            {
+                "command": "safetyCheckpoints.refreshView",
+                "title": "Refresh Checkpoints",
+                "category": "Code Rewind",
+                "icon": "$(refresh)"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "safety-checkpoints",
+                    "title": "Code Rewind",
+                    "icon": "resources/shield.svg"
+                }
+            ]
+        },
+        "views": {
+            "safety-checkpoints": [
+                {
+                    "id": "safetyCheckpointsView",
+                    "name": "Checkpoints",
+                    "icon": "resources/shield.svg"
+                }
+            ]
+        },
+        "menus": {
+            "view/title": [
+                {
+                    "command": "safetyCheckpoints.createCheckpoint",
+                    "when": "view == safetyCheckpointsView",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "safetyCheckpoints.refreshView",
+                    "when": "view == safetyCheckpointsView",
+                    "group": "navigation@2"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "safetyCheckpoints.restoreCheckpoint",
+                    "when": "view == safetyCheckpointsView && viewItem == checkpoint",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "safetyCheckpoints.previewDiff",
+                    "when": "view == safetyCheckpointsView && viewItem == checkpoint",
+                    "group": "inline@2"
+                },
+                {
+                    "command": "safetyCheckpoints.deleteCheckpoint",
+                    "when": "view == safetyCheckpointsView && viewItem == checkpoint",
+                    "group": "inline@3"
+                },
+                {
+                    "command": "codeRewind.showFileDiff",
+                    "when": "view == safetyCheckpointsView && viewItem == changedFile",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "codeRewind.discardFileChanges",
+                    "when": "view == safetyCheckpointsView && viewItem == changedFile",
+                    "group": "inline@2"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Code Rewind",
+            "properties": {
+                "safetyCheckpoints.autoCheckpointOnLargePaste": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically create a checkpoint when pasting large code blocks (>100 lines)"
+                },
+                "safetyCheckpoints.autoCheckpointThreshold": {
+                    "type": "number",
+                    "default": 100,
+                    "description": "Number of lines to trigger auto-checkpoint on paste"
+                },
+                "safetyCheckpoints.confirmBeforeRestore": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show confirmation dialog before restoring a checkpoint"
+                },
+                "safetyCheckpoints.createFallbackCheckpoint": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically create a fallback checkpoint before restoring"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile",
+        "lint": "eslint src --ext ts",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.x",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^6.x",
+        "@typescript-eslint/parser": "^6.x",
+        "eslint": "^8.x",
+        "typescript": "^5.3.0",
+        "@vscode/vsce": "^2.22.0"
+    },
+    "dependencies": {}
+}
